@@ -1,0 +1,1 @@
+ALTER USER 'pw2user'@'%' IDENTIFIED BY 'pw2pass';
