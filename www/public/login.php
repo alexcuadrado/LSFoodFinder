@@ -36,74 +36,79 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 ?>
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - LSFoodFinder</title>
-    <style>
-        body {
-            font-family: sans-serif;
-            max-width: 400px;
-            margin: 2rem auto;
-        }
-        .form-group {
-            margin-bottom: 1rem;
-        }
-        label {
-            display: block;
-            margin-bottom: .5rem;
-            font-weight: bold;
-        }
-        input {
-            width: 100%;
-            padding: .5rem;
-            box-sizing: border-box;
-        }
-        .error {
-            color: red;
-            font-size: 0.85rem;
-            display: block;
-            margin-top: .25rem;
-        }
-        button {
-            padding: 0.5rem 1rem;
-            cursor: pointer;
-        }
-    </style>
+    <title>Iniciar Sesión - Sabor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
-
-    <h1>Login</h1>
-
-    <?php if (isset($errors['general'])): ?>
-        <span class="error"><?= $errors['general'] ?></span>
-    <?php endif; ?>
-
-    <form action="login.php" method="POST">
-        <div class="form-group">
-            <label for="email">Email</label>
-            <input type="text" id="email" name="email" autocomplete="email" value="<?= htmlspecialchars($email) ?>">
-
-            <?php if (isset($errors['email'])): ?>
-                <span class="error"><?= $errors['email'] ?></span>
-            <?php endif; ?>
+    <div class="auth-container">
+        <div class="auth-decoration">
+            <h1>Sabor</h1>
+            <p>Descubre, guarda y cocina tus recetas favoritas. Tu recetario digital personalizado.</p>
         </div>
+        <div class="auth-form-section">
+            <form action="login.php" method="POST" class="auth-form" id="loginForm">
+                <h2>Iniciar sesión</h2>
+                <p>Ingresa tus credenciales para continuar</p>
 
-        <div class="form-group">
-            <label for="password">Password</label>
-            <input type="password" id="password" name="password" autocomplete="current-password">
+                <!-- Email -->
+                <div class="form-group">
+                    <label for="email">Correo electrónico</label>
 
-            <?php if (isset($errors['password'])): ?>
-                <span class="error"><?= $errors['password'] ?></span>
-            <?php endif; ?>
+                    <input <?php if (isset($errors['email']) || isset($errors['general'])): ?> class="error" <?php endif; ?>
+                        type="email" id="email" name="email"
+                        placeholder="tu@email.com" autocomplete="email"
+                        value="<?= htmlspecialchars($email) ?>" required>
+
+                    <?php if (isset($errors['email']) || isset($errors['general'])): ?>
+                        <span class="error-message"><?= $errors['email'] ?? $errors['general'] ?></span>
+                    <?php endif; ?>
+                </div>
+
+                <!-- Password -->
+                <div class="form-group">
+                    <label for="password">Contraseña</label>
+
+                    <div class="password-wrapper">
+                        <input <?php if (isset($errors['email']) || isset($errors['general'])): ?> class="error" <?php endif; ?>
+                            type="password" id="password" name="password"
+                            placeholder="Tu contraseña" autocomplete="current-password"
+                            required>
+                        <button type="button" class="password-toggle" onclick="togglePassword('password')">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <?php if (isset($errors['password'])): ?>
+                        <span class="error-message"><?= $errors['password'] ?></span>
+                    <?php endif; ?>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Iniciar sesión</button>
+
+                <p class="auth-link">
+                    ¿No tienes cuenta? <a href="register.php">Registrarse</a>
+                </p>
+            </form>
         </div>
+    </div>
 
-        <button type="submit">Iniciar sesión</button>
-    </form>
-
-    <p>¿No tienes una cuenta? <a href="register.php">Regístrate aquí</a>.</p>
-
-</body>
-</html>
+    <script>
+        function togglePassword(inputId) {
+            const input = document.getElementById(inputId);
+            input.type = input.type === 'password' ? 'text' : 'password';
+        }
+    </script>
