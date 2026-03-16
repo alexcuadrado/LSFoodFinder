@@ -29,4 +29,14 @@ class Validator {
         }
         return null;
     }
+
+    public static function validatePasswordConfirmation($password, $confirmPassword) {
+        if (empty($confirmPassword)) {
+            return "Debes confirmar la contraseña.";
+        }
+        if ($password !== $confirmPassword) {
+            return "Las contraseñas no coinciden.";
+        }
+        return null;
+    }
 }
