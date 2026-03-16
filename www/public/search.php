@@ -13,12 +13,6 @@ $recipes = [];
 $searchTerm = '';
 $hasSearched = false;
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    Auth::logoutUser();
-    header('Location: login.php');
-    exit;
-}
-
 if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['search'])) {
     $searchTerm = trim($_GET['search']);
     $hasSearched = true;
@@ -29,6 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['search'])) {
 
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -38,6 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['search'])) {
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
     <div class="search-page">
         <nav class="navbar">
@@ -45,7 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['search'])) {
             <ul class="navbar-links">
                 <li><a href="search.php" class="active">Buscar</a></li>
                 <li>
-                    <form action="search.php" method="POST">
+                    <form action="logout.php" method="POST">
                         <button type="submit">Salir</button>
                     </form>
                 </li>
@@ -59,8 +55,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['search'])) {
                     type="text"
                     name="search"
                     placeholder="Buscar recetas..."
-                    value="<?= htmlspecialchars($searchTerm) ?>"
-                >
+                    value="<?= htmlspecialchars($searchTerm) ?>">
                 <button type="submit">Buscar</button>
             </form>
 
@@ -100,4 +95,5 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['search'])) {
         </main>
     </div>
 </body>
+
 </html>
