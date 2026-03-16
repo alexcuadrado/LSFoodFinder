@@ -7,7 +7,7 @@ Auth::requireLogin();
 
 if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['id'])) {
     $recipeId = $_GET['id'];
-    
+
     $recipeDetails = Recipe::recipe($recipeId);
 }
 
@@ -21,6 +21,7 @@ $instructionSteps = $recipeDetails['analyzedInstructions'][0]['steps'] ?? [];
 
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -30,13 +31,18 @@ $instructionSteps = $recipeDetails['analyzedInstructions'][0]['steps'] ?? [];
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
     <div class="recipe-detail">
         <nav class="navbar">
             <a href="search.php" class="navbar-logo">Sabor</a>
             <ul class="navbar-links">
                 <li><a href="search.php">Buscar</a></li>
-                <li><a href="logout.php">Salir</a></li>
+                <li>
+                    <form action="search.php" method="POST">
+                        <button type="submit">Salir</button>
+                    </form>
+                </li>
             </ul>
         </nav>
 
@@ -88,4 +94,5 @@ $instructionSteps = $recipeDetails['analyzedInstructions'][0]['steps'] ?? [];
         </section>
     </div>
 </body>
+
 </html>
