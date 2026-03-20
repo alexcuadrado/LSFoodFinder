@@ -31,14 +31,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } else {
             if (empty($errors)) {
                 if (User::create($email, $password)) {
-                    $userId = User::login($email, $password);
-                    if ($userId !== false) {
-                        Auth::loginUser($userId);
-                        header('Location: search.php');
-                        exit;
-                    } else {
-                        $errors['general'] = 'Email o contraseña incorrectos.';
-                    }
+                    header('Location: login.php');
+                    exit;
                 } else {
                     $errors['general'] = "Hubo un error al crear la cuenta.";
                 }
