@@ -1,11 +1,9 @@
 <?php
 
-include_once __DIR__ . '/../src/Auth.php';
-include_once __DIR__ . '/../src/User.php';
-include_once __DIR__ . '/../src/Recipe.php';
-include_once __DIR__ . '/../vendor/autoload.php';
-
-use GuzzleHttp\Client;
+require_once __DIR__ . '/../src/Auth.php';
+require_once __DIR__ . '/../src/User.php';
+require_once __DIR__ . '/../src/Recipe.php';
+require_once __DIR__ . '/../vendor/autoload.php';
 
 Auth::requireLogin();
 
@@ -40,6 +38,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['search'])) {
             <a href="search.php" class="navbar-logo">Sabor</a>
             <ul class="navbar-links">
                 <li><a href="search.php" class="active">Buscar</a></li>
+                <li><a href="favorites.php">Favoritos</a></li>
                 <li>
                     <form action="logout.php" method="POST">
                         <button type="submit">Salir</button>

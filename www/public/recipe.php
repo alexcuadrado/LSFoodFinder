@@ -1,15 +1,44 @@
 <?php
 
-include_once __DIR__ . '/../src/Auth.php';
-include_once __DIR__ . '/../src/Recipe.php';
+require_once __DIR__ . '/../src/Auth.php';
+require_once __DIR__ . '/../src/Recipe.php';
 
 Auth::requireLogin();
 
-if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['id'])) {
-    $recipeId = $_GET['id'];
-
-    $recipeDetails = Recipe::recipe($recipeId);
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
 }
+
+$userId = (int) ($_SESSION['user_id'] ?? 0);
+$recipeId = isset($_GET['id']) ? (int) $_GET['id'] : 0;
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $action = $_POST['favorite_action'] ?? '';
+    $postRecipeId = isset($_POST['recipe_id']) ? (int) $_POST['recipe_id'] : 0;
+    $recipeTitleFromPost = trim($_POST['recipe_title'] ?? '');
+    $recipeImageFromPost = trim($_POST['recipe_image'] ?? '');
+
+    if ($postRecipeId > 0) {
+        if ($action === 'add') {
+            Recipe::addFavorite($userId, $postRecipeId, $recipeTitleFromPost, $recipeImageFromPost);
+        }
+
+        if ($action === 'remove') {
+            Recipe::removeFavorite($userId, $postRecipeId);
+        }
+    }
+
+    header('Location: recipe.php?id=' . $postRecipeId);
+    exit;
+}
+
+if ($recipeId <= 0) {
+    header('Location: search.php');
+    exit;
+}
+
+$recipeDetails = Recipe::recipe($recipeId);
+$isFavorite = Recipe::isFavorite($userId, $recipeId);
 
 $recipeTitle = $recipeDetails['title'] ?? 'N/A';
 $recipeImage = $recipeDetails['image'] ?? '';
@@ -38,8 +67,9 @@ $instructionSteps = $recipeDetails['analyzedInstructions'][0]['steps'] ?? [];
             <a href="search.php" class="navbar-logo">Sabor</a>
             <ul class="navbar-links">
                 <li><a href="search.php">Buscar</a></li>
+                <li><a href="favorites.php">Favoritos</a></li>
                 <li>
-                    <form action="search.php" method="POST">
+                    <form action="logout.php" method="POST">
                         <button type="submit">Salir</button>
                     </form>
                 </li>
@@ -52,9 +82,14 @@ $instructionSteps = $recipeDetails['analyzedInstructions'][0]['steps'] ?? [];
                 <h1 id="recipeTitle"><?= htmlspecialchars($recipeTitle) ?></h1>
             </div>
             <div class="recipe-actions">
-                <form action="favorites.php" method="POST">
-                    <input type="hidden" name="recipe_id" value="<?= htmlspecialchars($recipeId ?? '') ?>">
-                    <button class="btn" type="submit">Añadir a favoritos</button>
+                <form action="recipe.php?id=<?= (int) $recipeId ?>" method="POST">
+                    <input type="hidden" name="favorite_action" value="<?= $isFavorite ? 'remove' : 'add' ?>">
+                    <input type="hidden" name="recipe_id" value="<?= (int) $recipeId ?>">
+                    <input type="hidden" name="recipe_title" value="<?= htmlspecialchars($recipeTitle) ?>">
+                    <input type="hidden" name="recipe_image" value="<?= htmlspecialchars($recipeImage) ?>">
+                    <button class="btn <?= $isFavorite ? 'favorited' : '' ?>" type="submit">
+                        <?= $isFavorite ? 'Quitar de favoritos' : 'Añadir a favoritos' ?>
+                    </button>
                 </form>
             </div>
         </section>
